@@ -1,4 +1,11 @@
-FROM bitnami/keycloak:22.0.1 as keycloak
+FROM quay.io/keycloak/keycloak:26.8.4 AS build
+ENV KC_DB=postgres
+ENV KC_HEALTH_ENABLED=true
+COPY themes/swimresults/ /opt/keycloak/themes/swimresults/
+COPY providers/*.jar /opt/keycloak/providers/
+RUN /opt/keycloak/bin/kc.sh build
 
-COPY themes/ /opt/bitnami/keycloak/themes/
-COPY providers/ /opt/bitnami/keycloak/providers/
+FROM quay.io/keycloak/keycloak:26.8.4
+COPY --from=build /opt/keycloak/ /opt/keycloak/
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
+CMD ["start", "--optimized"]

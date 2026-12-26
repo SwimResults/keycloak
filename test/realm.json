@@ -1,0 +1,44 @@
+{
+  "realm": "swimresults", "enabled": true, "sslRequired": "external",
+  "registrationAllowed": true, "resetPasswordAllowed": true, "rememberMe": true, "loginWithEmailAllowed": true,
+  "loginTheme": "swimresults", "internationalizationEnabled": true, "supportedLocales": ["de", "en"], "defaultLocale": "de",
+  "roles": {"realm": [{"name": "admin"}, {"name": "manager"}]},
+  "groups": [{"name": "manager", "realmRoles": ["manager"], "subGroups": [{"name": "events", "subGroups": [
+    {"name": "TEST25", "attributes": {"meeting": ["TEST25"]}}, {"name": "TEST26", "attributes": {"meeting": ["TEST26"]}}]}]}],
+  "clientScopes": [
+    {"name": "root", "protocol": "openid-connect", "attributes": {"include.in.token.scope": "true"}},
+    {"name": "events", "protocol": "openid-connect", "attributes": {"include.in.token.scope": "false"}, "protocolMappers": [
+      {"name": "events", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-attribute-mapper", "config": {
+        "user.attribute": "meeting", "claim.name": "events", "jsonType.label": "String", "multivalued": "true",
+        "aggregate.attrs": "true", "access.token.claim": "true", "id.token.claim": "true", "userinfo.token.claim": "true"}}]}],
+  "clients": [
+    {"clientId": "swimresults-pkce-client", "publicClient": true, "standardFlowEnabled": true,
+     "redirectUris": ["http://localhost:4200/*"], "webOrigins": ["+"],
+     "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "+"}},
+    {"clientId": "ios-pkce-client", "publicClient": true, "standardFlowEnabled": true,
+     "redirectUris": ["swimresults://oauth2redirect/keycloak-provider"],
+     "attributes": {"pkce.code.challenge.method": "S256"}},
+    {"clientId": "meeting-service", "publicClient": false, "secret": "test-secret", "serviceAccountsEnabled": true,
+     "standardFlowEnabled": false}],
+  "identityProviders": [
+    {"alias": "google", "providerId": "google", "enabled": true, "config": {"clientId": "test", "clientSecret": "test"}},
+    {"alias": "github", "providerId": "github", "enabled": true, "config": {"clientId": "test", "clientSecret": "test"}},
+    {"alias": "apple", "providerId": "apple", "enabled": true, "config": {"clientId": "de.example.test", "clientSecret": "test",
+      "teamId": "TEAM", "keyId": "KEY", "p8Key": "test", "defaultScope": "name email"}}],
+  "users": [
+    {"username": "service-account-meeting-service", "enabled": true, "serviceAccountClientId": "meeting-service",
+     "clientRoles": {"realm-management": ["manage-users", "view-users", "query-groups", "query-users"]}},
+    {"username": "manager", "enabled": true, "realmRoles": ["default-roles-swimresults"], "email": "manager@example.com", "emailVerified": true,
+     "firstName": "Maxi", "lastName": "Manager", "groups": ["/manager/events/TEST25"],
+     "credentials": [{"type": "password", "value": "test-Password1"}]},
+    {"username": "administrator", "enabled": true, "email": "admin@example.com", "emailVerified": true,
+     "firstName": "Ada", "lastName": "Admin", "realmRoles": ["default-roles-swimresults", "admin"],
+     "credentials": [{"type": "password", "value": "test-Password1"}]},
+    {"username": "noname", "enabled": true, "realmRoles": ["default-roles-swimresults"], "email": "noname@example.com",
+     "credentials": [{"type": "password", "value": "test-Password1"}]},
+    {"username": "nomail", "enabled": true, "realmRoles": ["default-roles-swimresults"], "firstName": "Nora", "lastName": "Nomail",
+     "credentials": [{"type": "password", "value": "test-Password1"}]},
+    {"username": "ab", "enabled": true, "realmRoles": ["default-roles-swimresults"], "email": "ab@example.com", "firstName": "A", "lastName": "B",
+     "attributes": {"club": ["Test club"], "meeting": ["OWN1"]},
+     "credentials": [{"type": "password", "value": "test-Password1"}]}]
+}

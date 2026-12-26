@@ -2,10 +2,11 @@
 !/themes/
 /themes/swimresults/*
 !/themes/swimresults/login/
-!/themes/swimresults/common/
 !/providers/
 !README.md
 !Dockerfile
 !.gitignore
 !.gitattributes
 !/.github/
+!/test/
+!/.dockerignore
